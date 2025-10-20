@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Service Health Dashboard - RSS Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-aws"></i>
+                    <h1>AWS Service Health</h1>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-badge" id="overall-status">Carregando...</span>
+                    <button id="refresh-btn" class="refresh-btn" title="Atualizar agora">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button id="test-notification-btn" class="test-notification-btn" title="Testar notificação">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Buscar por título ou descrição...">
+                </div>
+                <div class="filter-dropdown">
+                    <select id="status-filter">
+                        <option value="">Todos os status</option>
+                        <option value="Service impact">Service Impact</option>
+                        <option value="Service degradation">Service Degradation</option>
+                        <option value="Service disruption">Service Disruption</option>
+                    </select>
+                </div>
+                <div class="sort-dropdown">
+                    <select id="sort-select">
+                        <option value="newest">Mais recente</option>
+                        <option value="oldest">Mais antigo</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-incidents">0</h3>
+                        <p>Total de Incidentes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="active-incidents">0</h3>
+                        <p>Incidentes Ativos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="resolved-incidents">0</h3>
+                        <p>Resolvidos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="incidents-container">
+                <div class="incidents-header">
+                    <h2>Histórico de Incidentes</h2>
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" data-view="timeline">
+                            <i class="fas fa-list"></i> Timeline
+                        </button>
+                        <button class="toggle-btn" data-view="cards">
+                            <i class="fas fa-th-large"></i> Cards
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="incidents-list" class="incidents-list timeline-view">
+                    <!-- Incidentes serão carregados aqui via JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Dados atualizados automaticamente do AWS Service Health Dashboard</p>
+            <p>Última atualização: <span id="last-update">-</span></p>
+            <p>Próxima atualização automática em: <span id="next-update">-</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
